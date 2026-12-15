@@ -1,4 +1,3 @@
-/build/
-/tsnap
+tsnap
+build/
 *.deb
-/test/*.png

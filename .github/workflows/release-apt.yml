@@ -1,0 +1,46 @@
+name: Build and Publish APT Repo
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-apt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libcairo2-dev libpango1.0-dev dpkg-dev apt-utils gnupg
+
+      - name: Build .deb package
+        run: make deb
+
+      - name: Generate APT repository metadata & GPG sign
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          mkdir -p apt-repo/pool/main
+          cp *.deb apt-repo/pool/main/
+          cp public.key apt-repo/
+
+          cd apt-repo
+          dpkg-scanpackages --multiversion pool/ > Packages
+          gzip -k -f Packages
+          apt-ftparchive release . > Release
+
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --default-key "tsnap-repo" -abs -o Release.gpg Release
+          gpg --default-key "tsnap-repo" --clearsign -o InRelease Release
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./apt-repo
