@@ -30,6 +30,16 @@ jobs:
           cp *.deb apt-repo/pool/main/
           cp public.key apt-repo/
 
+          REPO_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+
+          cat << SCRIPT > apt-repo/install.sh
+          #!/bin/bash
+          set -e
+          curl -fsSL "$REPO_URL/public.key" | gpg --yes --dearmor -o /usr/share/keyrings/tsnap.gpg
+          echo "deb [signed-by=/usr/share/keyrings/tsnap.gpg] $REPO_URL ./" > /etc/apt/sources.list.d/tsnap.list
+          apt-get update && apt-get install -y tsnap
+          SCRIPT
+
           cd apt-repo
           dpkg-scanpackages --multiversion pool/ > Packages
           gzip -k -f Packages
