@@ -1,0 +1,14 @@
+Package: tsnap
+Version: 1.0.0
+Architecture: amd64
+Maintainer: Local User <user@localhost>
+Depends: libcairo2, libpango-1.0-0, libpangocairo-1.0-0, fonts-jetbrains-mono
+Filename: pool/main/tsnap_1.0.0_amd64.deb
+Size: 7478
+MD5sum: 5a00bab8086b45ae202316b3d3da4f3a
+SHA1: f3342490fa8a4e5adf5f936f2779d5c037fcc8e6
+SHA256: f80d00c51aaa181282dac23de458b6f559430407b1a9edb3082623aee8175007
+Section: utils
+Priority: optional
+Description: Terminal command and ANSI output screenshot tool
+
