@@ -5,9 +5,9 @@ Maintainer: Local User <user@localhost>
 Depends: libcairo2, libpango-1.0-0, libpangocairo-1.0-0, fonts-jetbrains-mono
 Filename: pool/main/tsnap_1.0.0_amd64.deb
 Size: 7478
-MD5sum: 5a00bab8086b45ae202316b3d3da4f3a
-SHA1: f3342490fa8a4e5adf5f936f2779d5c037fcc8e6
-SHA256: f80d00c51aaa181282dac23de458b6f559430407b1a9edb3082623aee8175007
+MD5sum: 8224fe75ea501a36fecd9c3e941f3e6b
+SHA1: 8d648cf9160be401f78dabbfd0b7f67ee02f10ea
+SHA256: aceb53dcde63562f3b5c074ee4f866d896887e8ca33bb6704bc4c042576222ee
 Section: utils
 Priority: optional
 Description: Terminal command and ANSI output screenshot tool
